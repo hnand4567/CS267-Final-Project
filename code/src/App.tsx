@@ -22,9 +22,21 @@ const art = {
 } as const
 
 const features = [
-  { icon: 'asterisk', title: 'AI-powered matching', text: 'Phasellus ac mi magna. Sed scelerisque, turpis vitae consequat vehicula, sem turpis pretium tellus, tempor posuere turpis est ac velit.' },
-  { icon: 'bell', title: 'Immediate notifications', text: 'Mauris id vestibulum metus, ut pretium lacus. Phasellus ac mi magna. Sed scelerisque, turpis vitae consequat vehicula, sem turpis pretium tellus, tempor posuere turpis est ac velit.' },
-  { icon: 'payments', title: 'Protected payments', text: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Mauris id vestibulum metus, ut pretium lacus.' },
+  {
+    icon: 'asterisk',
+    title: 'Biomimicry',
+    text: 'What can we learn from nature? Explore how people use ideas from plants, animals, and ecosystems to solve real-world problems.',
+  },
+  {
+    icon: 'bell',
+    title: 'Industrial Symbiosis',
+    text: 'What if one organization’s waste could become another’s resource? Discover how materials and resources can be reused in creative ways.',
+  },
+  {
+    icon: 'payments',
+    title: 'Rapid Prototyping',
+    text: 'Have an idea? Build a quick model, test it, learn what works, and make it better. That’s how ideas become solutions.',
+  },
 ] as const
 
 const footerGroups: { title: string; links: { label: string; href?: string; icon?: keyof typeof art }[] }[] = [
@@ -86,102 +98,282 @@ export default function App() {
     <div id="top" className="bg-white font-sans text-ink">
       <header className="bg-mythos text-white">
         <div className={`${container} flex min-h-[76px] flex-wrap items-center justify-between gap-x-6 py-2`}>
-          <a href="#top" className="inline-flex min-h-11 items-center" aria-label="Mythos home"><Art name="logo" alt="Mythos" /></a>
+          <a href="#top" className="inline-flex min-h-11 items-center font-display text-2xl font-bold tracking-tight text-white" aria-label="FieldLab HCD home">FieldLab <span className="ml-1 font-normal text-[#A8B59A]">HCD</span></a>
           <nav aria-label="Main navigation" className="flex flex-wrap items-center gap-x-5 font-display text-[16px] leading-none font-bold tracking-[0.8px] uppercase sm:gap-x-10">
-            <a href="#features" className="inline-flex min-h-11 items-center hover:underline">Features</a>
-            <button type="button" className="min-h-11 uppercase hover:underline" onClick={() => open({ kind: 'pricing' })}>Pricing</button>
-            <a href="#about" className="inline-flex min-h-11 items-center hover:underline">About</a>
+            <a href="#explore" className="inline-flex min-h-11 items-center hover:underline">Explore</a>
+            <a href="#big-ideas" className="inline-flex min-h-11 items-center hover:underline">Big Ideas</a>
+            <a href="#places" className="inline-flex min-h-11 items-center hover:underline">Places to Learn</a>
           </nav>
         </div>
       </header>
+      
 
       <main>
-        <section aria-labelledby="hero-title" className="relative isolate bg-mythos text-white">
-          <Art name="hero" className="pointer-events-none absolute inset-0 -z-10 h-full w-full object-cover" />
-          <div className={`${container} grid gap-10 pt-12 pb-14 md:grid-cols-[minmax(0,594fr)_minmax(0,483fr)] md:gap-[min(8.54vw,123px)] md:pt-10 md:pb-20`}>
-            <div className="max-w-[594px] md:pt-[68px]">
-              <h1 id="hero-title" className="font-display text-[clamp(46px,5.4vw,72px)] leading-none font-bold">Find that elusive unicorn.</h1>
-              <p className="mt-5 text-[24px] leading-[1.28] lg:text-[28px] lg:leading-[36px]">Mythos will enable you to discover the newest startups to invest in. Powered by AI, used by millions of humans.</p>
-              <div className="mt-10 flex flex-wrap gap-5">
-                <Pill kind="teal" onClick={startTrial}>Free Trial</Pill>
-                <Pill kind="outline" onClick={() => open({ kind: 'pricing' })}>Pricing</Pill>
-              </div>
+        
+        <section id="explore" aria-labelledby="hero-title" className="bg-[#F7F4EA] text-[#333A34]">
+          <div className={`${container} grid items-center gap-10 py-16 md:grid-cols-2 lg:py-24`}>
+            <div className="max-w-[600px]">
+              <p className="mb-4 font-display text-sm font-bold uppercase tracking-[2px] text-[#C47C59]">
+                A field guide to creativity, nature & design
+              </p>
+
+              <h1 id="hero-title" className="font-display text-[clamp(46px,5.4vw,72px)] leading-none font-bold text-[#294C3A]">
+                Big ideas start with curiosity.
+              </h1>
+
+              <p className="mt-6 text-[21px] leading-relaxed">
+                Explore what you learned at Kids College, discover how nature inspires design, and find new ways to make a difference in your community.
+              </p>
+
+              <a
+                href="#big-ideas"
+                className="mt-8 inline-flex min-h-12 items-center justify-center rounded-full bg-[#294C3A] px-7 font-display font-bold text-white transition-colors hover:bg-[#3D654D]"
+              >
+                Start exploring ↓
+              </a>
             </div>
-            <div className="relative mx-auto aspect-[483/486] w-full max-w-[360px] self-start md:max-w-[483px]">
-              <Art name="unicorn" alt="Illustrated white unicorn with a teal mane and tail" className="absolute top-0 left-0 w-[79.66%]" />
-              <Art name="starsRight" className="absolute top-[17.06%] right-[-1.11%] w-[18.43%] rotate-90" />
-              <Art name="starsLeft" className="absolute top-[29.18%] left-[68.24%] w-[18.46%]" />
+
+            <div className="overflow-hidden rounded-2xl bg-[#A8B59A]">
+              <img
+                src={`${import.meta.env.BASE_URL}images/fieldlab-hero.jpeg`}
+                alt="Monarch butterfly resting on a pink coneflower"
+                className="h-full min-h-[280px] w-full object-cover"
+              />
             </div>
+            
           </div>
         </section>
 
-        <section id="features" aria-labelledby="features-title" className="py-14 lg:py-20">
-          <h2 id="features-title" className="sr-only">Features</h2>
-          <div className={`${container} grid gap-10 md:grid-cols-3 lg:gap-[min(5.56vw,80px)]`}>
-            {features.map(({ icon, title, text }) => (
-              <article key={title}>
-                <div className="h-12"><Art name={icon} /></div>
-                <h3 className="mt-2.5 font-display text-[24px] leading-none font-bold">{title}</h3>
-                <p className="mt-2.5 text-[18px] leading-[23.4px]">{text}</p>
+        
+                
+        <section id="big-ideas" aria-labelledby="features-title" className="bg-[#FFFEFA] py-16 lg:py-24">
+          <div className={container}>
+            <div className="mb-12 max-w-2xl">
+              <p className="mb-3 font-display text-sm font-bold uppercase tracking-[2px] text-[#C47C59]">
+                What we explored
+              </p>
+              <h2 id="features-title" className="font-display text-[clamp(36px,4vw,52px)] leading-tight font-bold text-[#294C3A]">
+                Three big ideas. Endless possibilities.
+              </h2>
+              <p className="mt-4 text-[20px] leading-relaxed text-[#333A34]">
+                During Kids College, we explored how nature, creativity, and sustainability can inspire us to think differently about the world around us.
+              </p>
+            </div>
+
+            <div className="grid gap-6 md:grid-cols-3">
+              <article className="rounded-2xl bg-[#F7F4EA] p-7">
+                <span className="text-4xl" aria-hidden="true">🌿</span>
+                <h3 className="mt-5 font-display text-2xl font-bold text-[#294C3A]">
+                  Biomimicry
+                </h3>
+                <p className="mt-3 text-lg leading-relaxed text-[#333A34]">
+                  Learning from nature to solve human problems. Plants, animals, and ecosystems have developed amazing ways to survive that can inspire new inventions.
+                </p>
+                <p className="mt-5 border-t border-[#A8B59A] pt-4 text-base leading-relaxed text-[#333A34]">
+                  <strong>Think about:</strong> How might the shape of a bird's wing inspire a better airplane?
+                </p>
               </article>
-            ))}
-          </div>
-        </section>
 
-        <section aria-labelledby="matching-title" className="bg-berry py-14 text-center text-white lg:py-20">
-          <div className={container}>
-            <h2 id="matching-title" className="font-display text-[clamp(34px,4vw,48px)] leading-[1.1] font-bold">Angel investment matching in real time.</h2>
-            <p className="mx-auto mt-5 max-w-[998px] text-[24px] leading-[31.2px]">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Mauris id vestibulum <br className="hidden lg:block" />metus, ut pretium lacus. Phasellus ac mi magna. Sed scelerisque, turpis vitae.</p>
-            <div className="relative mx-auto mt-[41px] aspect-[792/465] max-w-[792px]">
-              <Art name="laptop" className="w-full" />
-              <Art name="dashboard" alt="Mythos investment dashboard with a match list and activity chart" className="absolute top-[7.14%] left-[11.36%] w-[77.29%]" />
+              <article className="rounded-2xl bg-[#F7F4EA] p-7">
+                <span className="text-4xl" aria-hidden="true">♻️</span>
+                <h3 className="mt-5 font-display text-2xl font-bold text-[#294C3A]">
+                  Industrial Symbiosis
+                </h3>
+                <p className="mt-3 text-lg leading-relaxed text-[#333A34]">
+                  When one organization's leftover materials or resources become useful to another. Instead of throwing things away, we find creative ways to reuse them.
+                </p>
+                <p className="mt-5 border-t border-[#A8B59A] pt-4 text-base leading-relaxed text-[#333A34]">
+                  <strong>Think about:</strong> How can leftover wood from one business become a resource for another?
+                </p>
+              </article>
+
+              <article className="rounded-2xl bg-[#F7F4EA] p-7">
+                <span className="text-4xl" aria-hidden="true">🛠️</span>
+                <h3 className="mt-5 font-display text-2xl font-bold text-[#294C3A]">
+                  Rapid Prototyping
+                </h3>
+                <p className="mt-3 text-lg leading-relaxed text-[#333A34]">
+                  Making a quick, simple version of an idea so we can test it, learn from it, and improve it. The first version doesn't have to be perfect!
+                </p>
+                <p className="mt-5 border-t border-[#A8B59A] pt-4 text-base leading-relaxed text-[#333A34]">
+                  <strong>Think about:</strong> How could you build a model of an invention using cardboard?
+                </p>
+              </article>
             </div>
           </div>
         </section>
 
-        <section id="about" aria-labelledby="testimonial-title" className="py-14 lg:py-20">
-          <h2 id="testimonial-title" className="sr-only">Testimonial</h2>
-          <figure className="mx-auto w-[calc(100%-48px)] max-w-[796px]">
-            <Art name="quote" />
-            <blockquote className="mt-[30px] font-display text-[clamp(28px,4vw,36px)] leading-[1.3] font-bold">
-              <p>When I first started Evermindly, it was a bootstrapped business. However, we were quickly running out of money. Thanks to Mythos, we were matched with investors for our seed funding and have now secured a Series A round!</p>
-            </blockquote>
-            <figcaption className="mt-[41px] flex items-center gap-5 text-[24px] leading-[1.3] sm:gap-[30px]">
-              <Art name="janice" alt="Portrait of Janice Hsu" className="size-20 shrink-0 rounded-full object-cover sm:size-[120px]" />
-              <div><p>Janice Hsu</p><p>Founder and CEO, Evermindly</p></div>
-            </figcaption>
-          </figure>
-        </section>
 
-        <section aria-labelledby="cta-title" className="relative isolate bg-mythos py-14 text-center text-white lg:py-20">
-          <Art name="gradient" className="pointer-events-none absolute inset-0 -z-10 h-full w-full object-cover" />
-          <div className={container}>
-            <h2 id="cta-title" className="font-display text-[clamp(34px,4vw,48px)] leading-none font-bold">Get started with Mythos today</h2>
-            <p className="mt-5 text-[28px] leading-[36px]">Find the next undiscovered unicorn with a free 14-day trial.</p>
-            <div className="mt-10"><Pill kind="white" onClick={startTrial}>Free Trial</Pill></div>
+        <section id="community" aria-labelledby="community-title" className="bg-[#294C3A] py-16 text-[#FFFEFA] lg:py-24">
+          <div className={`${container} grid items-center gap-12 md:grid-cols-2`}>
+            <div>
+              <p className="mb-3 font-display text-sm font-bold uppercase tracking-[2px] text-[#C47C59]">
+                Learning in our community
+              </p>
+
+              <h2 id="community-title" className="font-display text-[clamp(36px,4vw,52px)] leading-tight font-bold">
+                Sustainability starts close to home.
+              </h2>
+
+              <p className="mt-6 text-[20px] leading-relaxed">
+                What if the materials we usually throw away could become something useful? That's one of the questions behind industrial symbiosis.
+              </p>
+
+              <p className="mt-4 text-[20px] leading-relaxed">
+                In Walla Walla, the Pacific Education Institute's PERCA facility offers a real-world opportunity to explore sustainability, resource recovery, and creative approaches to waste.
+              </p>
+
+              <p className="mt-4 text-[20px] leading-relaxed">
+                Connecting classroom ideas to places in our own community helps us see that sustainability isn't just a concept. It's something we can practice.
+              </p>
+
+              <a href="#places" className="mt-8 inline-flex min-h-12 items-center justify-center rounded-full bg-[#C47C59] px-7 font-display font-bold text-white transition-colors hover:bg-[#d18e6e]">
+                Explore local places ↓
+              </a>
+            </div>
+
+            <div className="rounded-2xl bg-[#A8B59A] p-4">
+              <img
+                src={`${import.meta.env.BASE_URL}images/windmills.png`}
+                alt="A picture of windmills"
+                className="aspect-[4/3] w-full rounded-xl object-cover"
+              />
+              <p className="mt-3 text-center text-sm font-semibold text-[#294C3A]">
+               Walla Walla has its own set of windmills that generate renewable energy for the community, just south of the city.
+               {/* original text: Discover how resources can find new life. */}
+              </p>
+            </div>
           </div>
         </section>
+
+       
+        
+        <section id="places" aria-labelledby="places-title" className="bg-[#F7F4EA] py-16 lg:py-24">
+          <div className={container}>
+            <div className="mb-12 max-w-2xl">
+              <p className="mb-3 font-display text-sm font-bold uppercase tracking-[2px] text-[#C47C59]">
+                Your next adventure
+              </p>
+              <h2 id="places-title" className="font-display text-[clamp(36px,4vw,52px)] leading-tight font-bold text-[#294C3A]">
+                Learning doesn't stop here.
+              </h2>
+              <p className="mt-4 text-[20px] leading-relaxed text-[#333A34]">
+                Explore places around Walla Walla where you can discover more about nature, sustainability, and the world around you.
+              </p>
+            </div>
+
+            <div className="grid gap-8 md:grid-cols-3">
+              <article className="overflow-hidden rounded-2xl bg-[#FFFEFA] shadow-sm">
+                <div className="h-48 overflow-hidden bg-[#A8B59A]">
+                  <img
+                    src={`${import.meta.env.BASE_URL}images/pioneerpark3.png`}
+                    alt="Birds at Pioneer Park Aviary"
+                    className="h-full w-full object-cover"
+                  />
+                </div>
+                //
+                <div className="p-6">
+                  <h3 className="font-display text-2xl font-bold text-[#294C3A]">
+                    Pioneer Park Aviary
+                  </h3>
+                  <p className="mt-3 leading-relaxed text-[#333A34]">
+                    Meet birds from different environments and observe the adaptations that help them survive. What could their features teach us about design?
+                  </p>
+                </div>
+              </article>
+
+              <article className="overflow-hidden rounded-2xl bg-[#FFFEFA] shadow-sm">
+                <div className="h-48 overflow-hidden bg-[#A8B59A]">
+                  <img
+                    src={`${import.meta.env.BASE_URL}images/wwccWaterCenter1.png`}
+                    alt="Nature and water at the Water & Environmental Center"
+                    className="h-full w-full object-cover"
+                  />
+                </div>
+                <div className="p-6">
+                  <h3 className="font-display text-2xl font-bold text-[#294C3A]">
+                    Water & Environmental Center
+                  </h3>
+                  <p className="mt-3 leading-relaxed text-[#333A34]">
+                    Discover local environmental education opportunities and learn more about water, ecosystems, and sustainability.
+                  </p>
+                </div>
+              </article>
+
+              <article className="overflow-hidden rounded-2xl bg-[#FFFEFA] shadow-sm">
+                <div className="h-48 overflow-hidden bg-[#A8B59A]">
+                  <img
+                    src={`${import.meta.env.BASE_URL}images/percaWaterImage.png`}
+                    alt="Sustainability and resource recovery at PERCA"
+                    className="h-full w-full object-cover"
+                  />
+                </div>
+                <div className="p-6">
+                  <h3 className="font-display text-2xl font-bold text-[#294C3A]">
+                    PERCA
+                  </h3>
+                  <p className="mt-3 leading-relaxed text-[#333A34]">
+                    Explore how sustainability and resource recovery connect to real-world challenges in our community.
+                  </p>
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        
+        
+        <section aria-labelledby="cta-title" className="bg-[#294C3A] py-16 text-center text-[#FFFEFA] lg:py-24">
+          <div className={`${container} mx-auto`}>
+            <p className="mb-3 font-display text-sm font-bold uppercase tracking-[2px] text-[#C47C59]">
+              Your journey continues
+            </p>
+
+            <h2 id="cta-title" className="font-display text-[clamp(36px,4vw,52px)] leading-tight font-bold">
+              Stay curious. Keep exploring.
+            </h2>
+
+            <p className="mx-auto mt-5 max-w-2xl text-[21px] leading-relaxed">
+              Every great idea begins with a question. Look closer, think creatively, and discover what you can create.
+            </p>
+
+            <a href="#top" className="mt-8 inline-flex min-h-12 items-center justify-center rounded-full bg-[#C47C59] px-7 font-display font-bold text-white transition-colors hover:bg-[#d18e6e]">
+              Back to the beginning ↑
+            </a>
+          </div>
+        </section>
+
       </main>
 
-      <footer className={`${container} py-14 lg:py-20`}>
-        <h2 className="sr-only">Footer</h2>
-        <a href="#top" className="inline-block align-top" aria-label="Mythos home"><Art name="logoDark" alt="Mythos" /></a>
-        <p className="mt-2.5 text-[18px] leading-[18px]">© 2026 Mythos, LLC</p>
-        <div className="mt-10 grid grid-cols-2 gap-6 md:grid-cols-4 lg:gap-3">
-          {footerGroups.map(({ title, links }) => (
-            <section key={title} aria-label={title} className="leading-[1.3]">
-              <h3 className="font-display text-[22px] font-bold">{title}</h3>
-              <ul className="mt-1.5 flex flex-col gap-1.5 text-[18px]">
-                {links.map(({ label, href, icon }) => <li key={label}>
-                  {href ? <a href={href} className={footerLink}>{label}</a> : (
-                    <button type="button" onClick={() => open({ kind: 'footer', title: label })} className={footerLink}>
-                      {icon && <span className="flex w-[18px] shrink-0 items-center"><Art name={icon} /></span>}{label}
-                    </button>
-                  )}
-                </li>)}
+      
+      <footer className="bg-[#F7F4EA] px-6 py-12 text-[#333A34]">
+        <div className="mx-auto max-w-[1200px]">
+          <div className="grid gap-10 md:grid-cols-2">
+            <div>
+              <a href="#top" className="font-display text-3xl font-bold text-[#294C3A]">
+                FieldLab HCD
+              </a>
+              <p className="mt-4 max-w-md leading-relaxed">
+                A learning companion inspired by nature, creativity, and sustainability. Revisit what you learned and discover what comes next.
+              </p>
+            </div>
+
+            <div>
+              <h2 className="font-display text-xl font-bold text-[#294C3A]">
+                Explore FieldLab
+              </h2>
+              <ul className="mt-4 space-y-3">
+                <li><a href="#explore" className="hover:underline">Explore</a></li>
+                <li><a href="#big-ideas" className="hover:underline">Big Ideas</a></li>
+                <li><a href="#community" className="hover:underline">Our Community</a></li>
+                <li><a href="#places" className="hover:underline">Places to Learn</a></li>
               </ul>
-            </section>
-          ))}
+            </div>
+          </div>
+
+          <div className="mt-10 border-t border-[#A8B59A] pt-6 text-sm">
+            <p>FieldLab HCD · A learning companion for curious minds.</p>
+          </div>
         </div>
       </footer>
 

@@ -17,12 +17,15 @@
 }
 
 @theme {
-  --font-sans: 'Source Sans 3:Regular', sans-serif;
-  --font-display: 'Source Sans 3:Bold', sans-serif;
-  --color-ink: #383a4a;
-  --color-mythos: #495bcf;
-  --color-teal: #00d3d4;
-  --color-berry: #bf1085;
+  --font-sans: 'Source Sans 3', sans-serif;
+  --font-display: 'Source Sans 3', sans-serif;
+  --color-ink: #333A34;
+  --color-mythos: #294C3A;
+  --color-teal: #A8B59A;
+  --color-berry: #C47C59;
+
+  --color-cream: #F7F4EA;
+  --color-white: #FFFEFA;
 }
 
 @layer base {
